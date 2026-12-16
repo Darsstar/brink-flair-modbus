@@ -65,7 +65,7 @@ wifi:
   #  password: "configesp"
   #  ap_timeout: 15s
 
-#esp32_improv:
+#improv_ble:
 #  authorizer: None
 
 #captive_portal:

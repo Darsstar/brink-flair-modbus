@@ -49,7 +49,7 @@ wifi:
     ssid: "${friendly_name}"
     password: "configesp"
 
-#esp32_improv:
+#improv_ble:
 #  authorizer: None 
       
 captive_portal:

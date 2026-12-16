@@ -89,7 +89,7 @@ wifi:
     password: "configesp"
 
 # enable IMPROV wifi, connection hotspot via bluetooth. see https://www.improv-wifi.com/
-esp32_improv:
+improv_ble:
   authorizer: None
 
 captive_portal:
