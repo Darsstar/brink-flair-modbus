@@ -14,6 +14,8 @@ uart:
   tx_pin:
     number: GPIO3
     inverted: true
+    # GPIO3 is an ESP32-S3 strapping pin, but it is hard-wired to the RS485 transceiver on this board.
+    ignore_strapping_warning: true
   rx_pin:
     number: GPIO2
     inverted: true
