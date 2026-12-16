@@ -8,10 +8,9 @@ select:
   - id: brink_heater_mode
     name: ${brink_heater_mode}
     platform: modbus_controller
-    modbus_controller_id: ${name}
+    modbus_controller_id: ${name}_slow
     address: 6130
     value_type: S_WORD
-    skip_updates: 20
     optionsmap:
       ${heater_none}: 0
       ${heater_pre}:  1

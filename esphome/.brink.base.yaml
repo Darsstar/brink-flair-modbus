@@ -61,6 +61,11 @@ modbus_controller:
     address: ${modbusaddress} 
     setup_priority: -10
     update_interval: 15s
+  - id: ${name}_slow
+    ## same device, polled less often for slowly changing registers
+    address: ${modbusaddress}
+    setup_priority: -10
+    update_interval: 300s
 
 sensor:
 
@@ -400,12 +405,11 @@ text_sensor:
   - id: brink_status
     name: ${brink_status}
     platform: modbus_controller
-    modbus_controller_id: ${name}
+    modbus_controller_id: ${name}_slow
     register_type: read
     address: 4020
     raw_encode: NONE
     icon: mdi:home-heart
-    skip_updates: 20
     lambda: |-
       uint16_t int_mode = (data[item->offset] << 8) + data[item->offset+1];
       ESP_LOGD("main","Parsed operation mode int : %d", int_mode);
@@ -437,7 +441,6 @@ text_sensor:
     address: 4050
     raw_encode: NONE
     icon: mdi:valve
-    skip_updates: 0   # read every poll (15 s) instead of every 5 min
     lambda: |-
       uint16_t int_mode = (data[item->offset] << 8) + data[item->offset+1];
       std::string mode_str;
@@ -455,13 +458,12 @@ text_sensor:
   - id: brink_frost_status
     name: ${brink_frost_status}
     platform: modbus_controller
-    modbus_controller_id: ${name}
+    modbus_controller_id: ${name}_slow
     register_type: read
     address: 4070
     entity_category: diagnostic
     raw_encode: NONE
     icon: mdi:penguin
-    skip_updates: 20
     lambda: |-
       uint16_t int_mode = (data[item->offset] << 8) + data[item->offset+1];
       ESP_LOGD("main","Parsed operation mode int : %d", int_mode);
@@ -491,13 +493,12 @@ text_sensor:
   - id: brink_filter_status
     name: ${brink_filter_status}
     platform: modbus_controller
-    modbus_controller_id: ${name}
+    modbus_controller_id: ${name}_slow
     register_type: read
     address: 4100
     entity_category: diagnostic
     raw_encode: NONE
     icon: mdi:air-filter
-    skip_updates: 20
     lambda: |-
       uint16_t int_mode = (data[item->offset] << 8) + data[item->offset+1];
       ESP_LOGD("main","Parsed operation mode int : %d", int_mode);
@@ -512,11 +513,10 @@ select:
   - id: brink_modbus_control_mode
     name: Modbus Control Mode
     platform: modbus_controller
-    modbus_controller_id: ${name} 
+    modbus_controller_id: ${name}_slow
     address: 8000
     value_type: S_WORD
     optimistic: true
-    skip_updates: 20
     optionsmap:
       "Device LCD": 0      
       "Modbus Step": 1
@@ -565,7 +565,6 @@ select:
     address: 6100
     entity_category: config
     value_type: S_WORD
-    skip_updates: 0     # read every poll (15 s) instead of every 150 s
     optimistic: true    # show the chosen option immediately in HA
     optionsmap:
       ${auto}: 0
