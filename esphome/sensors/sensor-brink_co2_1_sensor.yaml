@@ -1,6 +1,7 @@
 ## 1x Brink CO2 sensor
 sensor:
   - id: brink_external_co2_sensor1
+    device_id: ${brink_device_id}
     name: ${brink_external_co2_sensor1}
     platform: modbus_controller
     modbus_controller_id: ${name}
@@ -15,6 +16,7 @@ sensor:
 
 text_sensor:
   - id: brink_co2_status1
+    device_id: ${brink_device_id}
     name: ${brink_co2_status1}
     platform: modbus_controller
     modbus_controller_id: ${name}
@@ -39,6 +41,7 @@ text_sensor:
 
 switch:
   - id: brink_co2_sensor
+    device_id: ${brink_device_id}
     name: ${brink_co2_sensor}
     platform: modbus_controller
     modbus_controller_id: ${name}

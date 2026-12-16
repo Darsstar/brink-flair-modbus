@@ -25,6 +25,7 @@ defaults:
 
 sensor:
   - id: brink_performance
+    device_id: ${brink_device_id}
     name: ${brink_performance}
     platform: template
     unit_of_measurement: "%"
